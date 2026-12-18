@@ -17,6 +17,7 @@ import { onVoteYesOrNo } from "./services/onVoteYesOrNo";
 import { onSelectPlayer } from "./services/onSelectPlayer";
 import { onUpdateRoomInfo } from "./services/onUpdateRoomInfo";
 import { onWebRTCSignal } from "./services/onWebRTCSignal";
+import { supabase } from "./api/supabase/client";
 
 const app = express();
 const server = createServer(app);
@@ -33,6 +34,19 @@ const mafiaIo = io.of("/mafia");
 
 app.get("/", (req, res) => {
   res.send("express 서버와 연결되어 있습니다.");
+});
+
+// 외부 cron 핑용: Render 슬립과 Supabase 무료 플랜 자동 일시정지를 함께 막기 위해 DB를 가볍게 조회한다.
+app.get("/health", async (req, res) => {
+  const { error } = await supabase
+    .from("room_table")
+    .select("*", { count: "exact", head: true });
+
+  if (error) {
+    res.status(503).send(`supabase error: ${error.message}`);
+    return;
+  }
+  res.send("ok");
 });
 
 mafiaIo.on("connection", (socket) => {
