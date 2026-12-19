@@ -278,50 +278,7 @@ body.active {
   justify-content: center;
 }
 
-/*---------------- Main Skeleton --------------*/
-.headerSkeleton {
-  width: 100%;
-  background-color: #d0d0d0;
-  z-index: 1;
-  padding: 10px 20px 15px;
-}
-
-.mainSkeleton {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 999;
-}
-
-.roomSectionWrapSkeleton {
-  background-color: var(--white);
-}
-
-.loadingWrapper {
-  background-color: #ddd;
-}
-
-.visualTitleLoading {
-  position: absolute;
-  left: 100px;
-  top: 50%;
-  width: 300px;
-  height: 500px;
-}
-
-.loadingButton {
-  margin-top: 10px;
-  display: flex;
-  gap: 10px;
-}
-
-.loadingPager {
-  position: absolute;
-  left: 85%;
-  top: 110px;
-}
-
+/*---------------- Loading --------------*/
 .loadingTextWrapper {
   position: fixed;
   inset: 0;
@@ -439,10 +396,8 @@ body.active {
 
 .roomListLoading {
   height: 350px;
-}
-
-.roomListLoading * {
-  transform: translateY(-4px);
+  background: linear-gradient(90deg, #c1c1c1 25%, #d0d0d0 50%, #c1c1c1 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.5s linear infinite;
 }
 
 .loadingCommonWrapper > .loading {
@@ -450,6 +405,15 @@ body.active {
 }
 
 /*---------------- Animation --------------*/
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
 @keyframes dot1 {
   0% {
     opacity: 0;
@@ -525,6 +489,12 @@ body.active {
   }
   100% {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roomListLoading {
+    animation: none;
   }
 }
 
@@ -613,17 +583,5 @@ body.active {
   .roomVisitEmpty img {
     width: 200px;
     transition: 0.3s ease-out;
-  }
-
-  /* skeleton */
-  .loadingPager {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .visualTitleLoading {
-    left: 50%;
-    top: 300px;
-    transform: translateX(-50%);
   }
 }

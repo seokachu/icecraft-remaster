@@ -3,13 +3,13 @@ import useGetRoomsSocket from "@/hooks/useGetRoomsSocket";
 import S from "@/style/mainpage/main.module.css";
 import { Tables } from "@/types/supabase";
 import Image from "next/image";
-import MainSkeleton from "./MainSkeleton";
+import RoomListSkeleton from "./RoomListSkeleton";
 import RoomListItem from "./RoomListItem";
 
 const RoomList = () => {
   const { rooms } = useGetRoomsSocket();
 
-  if (!rooms) return <MainSkeleton />;
+  if (!rooms) return <RoomListSkeleton />;
 
   return (
     <>
